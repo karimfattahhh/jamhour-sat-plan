@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Jamhour SAT registration plan · TestPrep</title>
+<style>
+  :root{
+    --bg:#FBFBFC; --ink:#0B0E1A; --ink-2:#2A2F45; --muted:#5E6377; --faint:#6E7386; --line:#E4E6EE;
+    --cobalt:#1740A9; --navy:#0B1E5C; --orange:#FF963E; --orange-ink:#B4571A; --pale:#C9D3F2;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ height:100%; }
+  body{ font-family:Arial, Helvetica, sans-serif; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased;
+    display:flex; flex-direction:column; min-height:100dvh;
+    background:
+      radial-gradient(circle at 92% 0%, rgba(23,64,169,.10) 0, rgba(23,64,169,0) 520px),
+      radial-gradient(circle at 0% 60%, rgba(255,150,62,.07) 0, rgba(255,150,62,0) 420px),
+      var(--bg);
+    background-attachment:fixed; }
+  a{ color:inherit; }
+  button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; }
+
+  /* top bar */
+  .top{ display:flex; align-items:center; justify-content:space-between; padding:22px 40px 0; }
+  .top img{ height:30px; display:block; }
+  .top .ctx{ font-weight:700; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint); }
+
+  /* step rail */
+  .rail{ display:flex; gap:6px; padding:22px 40px 0; overflow-x:auto; scrollbar-width:none; }
+  .rail::-webkit-scrollbar{ display:none; }
+  .rail button{ flex:1 0 auto; min-width:104px; text-align:left; padding:10px 0 0; border-top:2px solid var(--line);
+    font-size:12.5px; color:var(--faint); white-space:nowrap; transition:color .2s, border-color .2s; }
+  .rail button b{ display:block; font-size:10.5px; letter-spacing:.16em; margin-bottom:3px; }
+  .rail button.done{ border-color:var(--cobalt); color:var(--ink-2); }
+  .rail button.on{ border-color:var(--cobalt); color:var(--cobalt); }
+
+  /* pages */
+  main{ flex:1; padding:44px 40px 28px; max-width:1240px; width:100%; margin:0 auto; }
+  .page{ display:none; }
+  .page.on{ display:block; animation:rise .45s cubic-bezier(.2,.7,.2,1); }
+  @keyframes rise{ from{ opacity:0; transform:translateY(10px);} to{ opacity:1; transform:none; } }
+  @media (prefers-reduced-motion:reduce){ .page.on{ animation:none; } }
+
+  .kicker{ font-weight:700; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint); }
+  h1{ font-weight:400; font-size:clamp(34px, 5vw, 60px); line-height:1.03; letter-spacing:-.03em; margin-top:14px; max-width:17em; }
+  h1 em{ font-style:normal; color:var(--cobalt); }
+  .lead{ margin-top:18px; font-size:18px; line-height:1.5; color:var(--muted); max-width:38em; }
+  .aside{ margin-top:14px; font-size:18px; color:var(--orange-ink); }
+
+  .cols{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px; align-items:start; margin-top:36px; }
+  .cols.wide-left{ grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); }
+
+  .list{ list-style:none; }
+  .list li{ padding:16px 0; border-top:1px solid var(--line); display:grid; grid-template-columns:150px 1fr; gap:18px; font-size:16px; line-height:1.45; color:var(--ink-2); }
+  .list li:last-child{ border-bottom:1px solid var(--line); }
+  .list li b{ font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint); padding-top:4px; }
+
+  .card{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px 24px; }
+  .navy{ background:var(--navy); color:#fff; border-radius:14px; padding:24px 26px; }
+  .navy .kicker{ color:var(--pale); }
+  .navy p{ font-size:20px; line-height:1.4; margin-top:10px; }
+  .navy p em{ font-style:normal; color:var(--orange); }
+
+  .btn{ display:inline-flex; align-items:center; gap:10px; background:var(--cobalt); color:#fff; text-decoration:none; border-radius:999px;
+    padding:13px 22px; font-size:15px; }
+  .btn.ghost{ background:#fff; color:var(--cobalt); border:1px solid var(--line); }
+  .btns{ display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+
+  /* cover */
+  .facts{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin-top:40px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .facts div{ padding:20px 22px 22px 0; }
+  .facts div + div{ border-left:1px solid var(--line); padding-left:22px; }
+  .facts b{ display:block; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint); }
+  .facts span{ display:block; font-size:26px; letter-spacing:-.02em; margin-top:8px; }
+  .steps5{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:28px; }
+  .steps5 button{ text-align:left; background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 18px 20px; transition:border-color .2s; }
+  .steps5 button:hover{ border-color:var(--cobalt); }
+  .steps5 b{ display:block; font-size:10.5px; letter-spacing:.16em; color:var(--cobalt); }
+  .steps5 span{ display:block; font-size:17px; line-height:1.25; margin-top:10px; }
+
+  /* poster */
+  .poster{ display:block; width:100%; max-width:440px; border-radius:10px; border:1px solid var(--line); background:#fff; }
+  .poster-wrap{ display:flex; justify-content:center; }
+
+  /* phone demo */
+  .phone{ width:300px; margin:0 auto; background:#fff; border:1px solid #CfD3E0; border-radius:38px; padding:12px; }
+  .screen{ border-radius:28px; overflow:hidden; background:var(--bg); border:1px solid var(--line); }
+  .wa{ background:#F1F2F6; padding:10px 14px; font-size:12px; color:var(--muted); display:flex; justify-content:space-between; }
+  .wa b{ color:var(--ink); }
+  .swipe{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .swipe::-webkit-scrollbar{ display:none; }
+  .swipe img{ flex:0 0 100%; width:100%; scroll-snap-align:center; display:block; }
+  .dots{ display:flex; justify-content:center; gap:7px; padding:10px 0 4px; }
+  .dots button{ width:7px; height:7px; border-radius:50%; background:var(--line); }
+  .dots button.on{ background:var(--cobalt); }
+  .sticky{ padding:10px 12px 14px; display:grid; gap:8px; }
+  .sticky a{ display:block; text-align:center; text-decoration:none; border-radius:999px; padding:12px; font-size:14px; }
+  .sticky a.p{ background:var(--cobalt); color:#fff; }
+  .sticky a.s{ border:1px solid var(--line); color:var(--cobalt); }
+  .hint{ text-align:center; font-size:13px; color:var(--faint); margin-top:14px; }
+
+  /* reel */
+  .fam{ background:#EFEAE2; border-radius:14px; padding:18px 16px 14px; }
+  .fam .b{ background:#fff; border-radius:4px 14px 14px 14px; padding:12px 14px 10px; font-size:15px; line-height:1.45; color:var(--ink); max-width:440px; }
+  .fam .b p + p{ margin-top:10px; }
+  .fam .b i{ font-style:normal; color:var(--cobalt); }
+  .fam .b .lk{ color:var(--cobalt); word-break:break-all; }
+  .fam .meta{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; }
+  .fam .meta span{ font-size:12.5px; color:var(--muted); }
+  .fam .copy{ background:var(--navy); color:#fff; border-radius:999px; padding:9px 16px; font-size:14px; }
+  .fam[data-lang=en] [lang=fr], .fam[data-lang=fr] [lang=en]{ display:none; }
+  .toggle.tight{ margin:0 0 14px; }
+  .toggle{ display:inline-flex; border:1px solid var(--line); border-radius:999px; background:#fff; padding:4px; margin-top:28px; }
+  .toggle button{ padding:9px 18px; border-radius:999px; font-size:14px; color:var(--muted); }
+  .toggle button.on{ background:var(--navy); color:#fff; }
+  .script{ margin-top:18px; border-top:1px solid var(--line); }
+  .beat{ display:grid; grid-template-columns:86px 230px 1fr; gap:22px; padding:18px 0; border-bottom:1px solid var(--line); align-items:start; }
+  .beat .t{ font-size:13px; color:var(--faint); padding-top:3px; }
+  .beat .t b{ display:block; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--cobalt); margin-bottom:4px; }
+  .beat .v{ font-size:14.5px; line-height:1.45; color:var(--muted); }
+  .beat .say p{ font-size:19px; line-height:1.38; color:var(--ink); }
+  .beat .say p + p{ margin-top:8px; }
+  .beat .say p[lang=fr]{ color:var(--cobalt); }
+  .script[data-lang=en] p[lang=fr], .script[data-lang=fr] p[lang=en]{ display:none; }
+  .where{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:28px; }
+  .where .card b{ display:block; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint); }
+  .where .card span{ display:block; font-size:17px; line-height:1.35; margin-top:10px; color:var(--ink-2); }
+
+  /* table */
+  table{ width:100%; border-collapse:collapse; margin-top:32px; font-size:16px; }
+  th{ text-align:left; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint); padding:0 0 12px; border-bottom:1px solid var(--ink); }
+  td{ padding:15px 0; border-bottom:1px solid var(--line); color:var(--ink-2); vertical-align:top; }
+  td:last-child{ color:var(--cobalt); white-space:nowrap; padding-left:20px; }
+  td label{ display:flex; gap:12px; align-items:flex-start; cursor:pointer; }
+  td input{ width:17px; height:17px; margin-top:1px; accent-color:var(--cobalt); flex:none; }
+  td input:checked + span{ color:var(--faint); text-decoration:line-through; }
+  .meet{ display:flex; align-items:center; gap:22px; margin:6px 0 26px; padding:16px 20px; background:#fff; border:1px solid var(--line); border-radius:14px; max-width:46em; }
+  .meet img{ height:40px; width:auto; flex:none; display:block; }
+  .meet p{ font-size:15.5px; line-height:1.45; color:var(--ink-2); }
+  .meet b{ font-weight:400; color:var(--cobalt); }
+  .small{ margin-top:14px; font-size:13px; line-height:1.5; color:var(--faint); max-width:60em; }
+  .small a{ color:var(--cobalt); }
+  .navy ul{ list-style:none; margin-top:14px; }
+  .navy li{ padding:11px 0; border-top:1px solid rgba(255,255,255,.16); font-size:15.5px; line-height:1.45; color:#DDE3F6; }
+  .navy li b{ color:#fff; font-weight:400; }
+  .pending{ margin-top:22px; font-size:15px; color:var(--muted); }
+
+  /* audiences + timeline */
+  .aud{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:34px; }
+  .aud .card b{ display:block; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint); }
+  .aud .card h2{ font-weight:400; font-size:30px; letter-spacing:-.02em; margin-top:10px; color:var(--cobalt); }
+  .aud .card ul{ list-style:none; margin-top:14px; }
+  .aud .card li{ padding:12px 0; border-top:1px solid var(--line); font-size:15.5px; line-height:1.45; color:var(--ink-2); }
+  .aud .card li i{ font-style:normal; color:var(--ink); }
+  .tone{ margin-top:14px; }
+  .tone ul{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:36px; }
+  .tl{ margin-top:34px; border-top:1px solid var(--ink); }
+  .tl .row{ display:grid; grid-template-columns:170px 200px 1fr; gap:24px; padding:20px 0; border-bottom:1px solid var(--line); align-items:start; }
+  .tl .d{ font-size:22px; letter-spacing:-.02em; color:var(--ink); }
+  .tl .d b{ display:block; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint); margin-bottom:6px; font-weight:700; }
+  .tl .row.fixed .d{ color:var(--cobalt); }
+  .tl .w{ font-size:18px; line-height:1.3; color:var(--ink); }
+  .tl .w small{ display:block; margin-top:6px; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; font-weight:700; color:var(--faint); }
+  .tl .row.fixed .w small{ color:var(--orange-ink); }
+  .tl ul{ list-style:none; }
+  .tl li{ font-size:15.5px; line-height:1.45; color:var(--ink-2); padding:0 0 7px 16px; position:relative; }
+  .tl li::before{ content:""; position:absolute; left:0; top:.6em; width:5px; height:5px; border-radius:50%; background:var(--cobalt); }
+  @media (max-width:860px){ .aud{ grid-template-columns:1fr; } .tone ul{ grid-template-columns:1fr; } .tl .row{ grid-template-columns:1fr; gap:8px; } }
+
+  .shot{ display:grid; grid-template-columns:300px minmax(0,1fr); gap:48px; align-items:center; margin-top:40px; padding-top:36px; border-top:1px solid var(--line); }
+  .shot img{ width:300px; display:block; border-radius:14px; border:1px solid var(--line); }
+  .shot h2{ font-weight:400; font-size:30px; letter-spacing:-.02em; margin:10px 0 18px; }
+  @media (max-width:860px){ .shot{ grid-template-columns:1fr; gap:24px; } }
+
+  /* bottom nav */
+  .nav{ position:sticky; bottom:0; background:var(--bg); border-top:1px solid var(--line); padding:14px 40px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .nav .count{ font-size:13px; color:var(--faint); }
+  .nav button{ border:1px solid var(--line); background:#fff; border-radius:999px; padding:11px 20px; font-size:15px; }
+  .nav button.next{ background:var(--cobalt); border-color:var(--cobalt); color:#fff; }
+  .nav button[disabled]{ opacity:.35; cursor:default; }
+
+  @media (max-width:860px){
+    .top .ctx{ display:none; }
+    .top{ padding:16px 20px 0; } .top img{ height:24px; }
+    .rail{ padding:16px 20px 0; } main{ padding:28px 20px 20px; } .nav{ padding:12px 20px; }
+    .cols, .cols.wide-left{ grid-template-columns:1fr; gap:32px; }
+    .facts{ grid-template-columns:1fr; } .facts div + div{ border-left:0; border-top:1px solid var(--line); padding-left:0; }
+    .steps5{ grid-template-columns:1fr 1fr; } .where{ grid-template-columns:1fr; }
+    .list li{ grid-template-columns:1fr; gap:4px; }
+    .beat{ grid-template-columns:1fr; gap:8px; }
+    .lead{ font-size:16.5px; }
+  }
+
+  /* guide bot */
+  main{ padding-bottom:170px; }
+  .guide{ position:fixed; left:28px; bottom:78px; z-index:5; display:flex; align-items:flex-end; gap:6px; max-width:min(520px, calc(100vw - 40px)); pointer-events:none; }
+  .guide button{ pointer-events:auto; flex:none; width:92px; height:92px; padding:0; animation:bob 3.6s ease-in-out infinite; }
+  .guide img{ width:100%; height:100%; display:block; }
+  .bubble{ pointer-events:auto; position:relative; background:#fff; border:1px solid var(--line); border-radius:14px 14px 14px 4px; padding:13px 16px 14px;
+    font-size:15px; line-height:1.42; color:var(--ink-2); margin-bottom:30px; transition:opacity .25s, transform .25s; }
+  .bubble b{ display:block; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--cobalt); margin-bottom:4px; }
+  .guide.quiet .bubble{ opacity:0; transform:translateY(6px); pointer-events:none; }
+  .bubble.swap{ opacity:0; transform:translateY(6px); }
+  @keyframes bob{ 0%,100%{ transform:translateY(0) rotate(-2deg);} 50%{ transform:translateY(-5px) rotate(2deg);} }
+  @media (prefers-reduced-motion:reduce){ .guide button{ animation:none; } }
+  @media (max-width:860px){
+    main{ padding-bottom:190px; }
+    .guide{ left:10px; bottom:70px; max-width:calc(100vw - 20px); }
+    .guide button{ width:66px; height:66px; }
+    .bubble{ font-size:14px; padding:11px 13px 12px; margin-bottom:20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <img src="assets/testprep.svg" alt="TestPrep">
+  <div class="ctx">Jamhour SAT course · internal walkthrough</div>
+</header>
+
+<nav class="rail" id="rail" aria-label="Steps"></nav>
+
+<main>
+
+  <!-- 0 -->
+  <section class="page" data-title="Overview">
+    <div class="kicker">Jamhour SAT registration plan</div>
+    <h1>Eight moves to fill the December course <em>at Jamhour.</em></h1>
+    <p class="lead">This walkthrough shows each piece in order: what students see at school, what parents receive, what goes on Instagram, and how we follow up.</p>
+    <div class="facts">
+      <div><b>Course start</b><span>December 22, 2026</span></div>
+      <div><b>Objective</b><span>Maximize SAT registrations</span></div>
+      <div><b>One call to action</b><span>Message us on 71 258 999</span></div>
+    </div>
+    <div class="steps5">
+      <button data-go="1"><b>01</b><span>Poster inside the school</span></button>
+      <button data-go="2"><b>02</b><span>The tool behind it: Wati</span></button>
+      <button data-go="3"><b>03</b><span>Brochure, tappable on WhatsApp</span></button>
+      <button data-go="4"><b>04</b><span>Email to new parents</span></button>
+      <button data-go="5"><b>05</b><span>Past families pass it on</span></button>
+      <button data-go="6"><b>06</b><span>A waiver for Madame Chebat</span></button>
+      <button data-go="7"><b>07</b><span>Instagram reel with Lynn</span></button>
+      <button data-go="8"><b>08</b><span>Registration follow-up</span></button>
+    </div>
+  </section>
+
+  <!-- 1 -->
+  <section class="page" data-title="Poster">
+    <div class="kicker">01 · Poster inside the school</div>
+    <h1>The poster is built. <em>It now ends in one action.</em></h1>
+    <div class="cols">
+      <div>
+        <ul class="list">
+          <li><b>Headline</b><span>“CNDJ students, see you very soon.”</span></li>
+          <li><b>Photos</b><span>Four real photos from our Jamhour sessions and the school fair, laid out as a loose collage.</span></li>
+          <li><b>Their questions</b><span>“Where do I even start?”, “What score do I need?”, “How do I fix my weak spots?”</span></li>
+          <li><b>Proof</b><span>+280 points on average, from diagnostic to official score, and 162+ happy CNDJ students.</span></li>
+          <li><b>Action</b><span>An orange thread runs from the headline to a QR code: scan and say hi on WhatsApp, 71 258 999.</span></li>
+          <li><b>Technology</b><span>Powered by Elmy: diagnosed, targeted, practiced, tracked.</span></li>
+          <li><b>Next in the series</b><span>The same design with one former Jamhour student per poster: photo, name, SAT score, university and a short quote. These wait for verified scores and each student’s consent.</span></li>
+        </ul>
+        <div class="btns">
+          <a class="btn" href="assets/poster.pdf" target="_blank" rel="noopener">Open the A4 poster (PDF)</a>
+        </div>
+      </div>
+      <div class="poster-wrap"><img class="poster" src="assets/poster.jpg" alt="The TestPrep poster for CNDJ students"></div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="page" data-title="Wati">
+    <div class="kicker">02 · The tool behind it</div>
+    <div class="meet"><img src="assets/wati-logo.svg" alt="Wati"><p><b>Meet Wati.</b> A platform built on WhatsApp’s official business service. Companies use it to send approved messages to many people at once, with buttons, and to answer every reply as a team from one inbox.</p></div>
+    <h1>We send through Wati, <em>with a number built for campaigns.</em></h1>
+    <p class="lead">Meta refused our message template on Karim’s number on December 9: a number that runs the WhatsApp Business app cannot send messages with buttons. Wati is an approved Meta partner that can, and it gives us one place to send, track and reply.</p>
+    <div class="facts">
+      <div><b>Wati Growth plan</b><span>$69 a month</span></div>
+      <div><b>New number</b><span>$25</span></div>
+      <div><b>Each marketing message</b><span>about 4 to 7 cents</span></div>
+    </div>
+    <div class="cols">
+      <ul class="list">
+        <li><b>The plan</b><span>Growth: $69 billed monthly, or $59 a month billed yearly. It includes 3 users and a 7-day trial.</span></li>
+        <li><b>The number</b><span>A new line with no WhatsApp on it, so every personal number stays as it is.</span></li>
+        <li><b>Per message</b><span>Meta charges $0.0392 for each marketing message delivered in Lebanon. Wati adds its own margin on top, reported at 60 to 80 percent.</span></li>
+        <li><b>For Jamhour</b><span>500 messages would cost about $20 at Meta’s rate, or $31 to $35 with Wati’s margin.</span></li>
+        <li><b>First month</b><span>$69 + $25 + messages: about $125 to $130 for 500 messages.</span></li>
+      </ul>
+      <div class="navy">
+        <div class="kicker">Beyond this course</div>
+        <p>The number and the account stay. <em>Every House of Prep campaign can use them.</em></p>
+        <ul>
+          <li><b>One sender for the House.</b> TestPrep, PrepMe, Taleb, WeGuide and ELMY announcements leave from the same verified line.</li>
+          <li><b>Buttons inside the message.</b> “Open the brochure” today; a sign-up link or a reply button for the next course.</li>
+          <li><b>One send to a whole list.</b> Each parent still sees their own name.</li>
+          <li><b>We see what happened.</b> Delivered, read and replied, for every campaign.</li>
+          <li><b>One shared inbox.</b> Replies no longer sit on one person’s phone.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="shot">
+      <img src="assets/meta-preview.jpg" alt="Meta's preview of the WhatsApp message: photo header, text, and two buttons">
+      <div>
+        <div class="kicker">What people receive</div>
+        <h2>The message, as Meta shows it.</h2>
+        <ul class="list">
+          <li><b>On top</b><span>A photo card with the headline and the result.</span></li>
+          <li><b>The text</b><span>The start date, the students who prepared with us, and the average gain.</span></li>
+          <li><b>Two buttons</b><span>“Open the brochure” opens the link. “Send us a message” starts a chat with us.</span></li>
+          <li><b>Status</b><span>A draft in Meta’s WhatsApp Manager. It has not been submitted or sent.</span></li>
+        </ul>
+        <div class="btns"><a class="btn ghost" href="template.html">Open the larger preview</a></div>
+      </div>
+    </div>
+    <p class="small">Prices checked on December 9, 2026 from published reviews of Wati’s price list and of Meta’s rate card, not from a quote. The $25 number charge is Karim’s figure. Wati’s exact message margin and the final total are to confirm with Wati before we pay. Families must have agreed to hear from us.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="page" data-title="Brochure">
+    <div class="kicker">03 · TestPrep brochure</div>
+    <h1>The brochure is ready. On WhatsApp it becomes <em>something you tap.</em></h1>
+    <div class="cols wide-left">
+      <div>
+        <p class="lead" style="margin-top:0">We send one link in place of a PDF attachment. It opens on the phone as the same four pages, with the action always one tap away.</p>
+        <ul class="list" style="margin-top:26px">
+          <li><b>Swipe</b><span>The four brochure pages, one per swipe, sized for a phone screen.</span></li>
+          <li><b>Tap to message</b><span>A button that opens a WhatsApp chat with 71 258 999, with the first message already written.</span></li>
+          <li><b>Tap to sign up</b><span>A second button that opens inquiries.houseofprep.com.</span></li>
+          <li><b>Print</b><span>The printed A5 brochure stays as it is, with its QR code.</span></li>
+        </ul>
+        <p class="aside">Try it on the phone: swipe the pages and tap a button.</p>
+        <div class="btns"><a class="btn" href="https://karimfattahhh.github.io/testprep-jamhour/" target="_blank" rel="noopener">Open the live brochure</a></div>
+        <p class="small">The link we send: <a href="https://karimfattahhh.github.io/testprep-jamhour/" target="_blank" rel="noopener">karimfattahhh.github.io/testprep-jamhour</a></p>
+      </div>
+      <div>
+        <div class="phone">
+          <div class="screen">
+            <div class="wa"><b>TestPrep brochure</b><span id="pg">1 of 4</span></div>
+            <div class="swipe" id="swipe">
+              <img src="assets/brochure-1.jpg" alt="Brochure page 1">
+              <img src="assets/brochure-2.jpg" alt="Brochure page 2">
+              <img src="assets/brochure-3.jpg" alt="Brochure page 3">
+              <img src="assets/brochure-4.jpg" alt="Brochure page 4">
+            </div>
+            <div class="dots" id="dots"></div>
+            <div class="sticky">
+              <a class="p" href="https://wa.me/96171258999?text=Hello%20TestPrep%2C%20I%20would%20like%20to%20know%20more%20about%20the%20SAT%20course%20at%20Jamhour." target="_blank" rel="noopener">Message us on WhatsApp</a>
+              <a class="s" href="https://inquiries.houseofprep.com" target="_blank" rel="noopener">Sign up online</a>
+            </div>
+          </div>
+        </div>
+        <p class="hint">Working demo of the phone view</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="page" data-title="Parents">
+    <div class="kicker">04 · Communication with new parents</div>
+    <h1>New parents hear it from the school: <em>one email from Ziad Chalhoub, with our letter attached.</em></h1>
+    <p class="lead">We write the email and send it to him. He forwards it as it is, so it is written to parents from the first line.</p>
+    <div class="cols wide-left">
+      <div>
+        <div class="fam" id="zmail">
+          <div class="b" id="zmsg" style="max-width:none">
+            <p><i>Subject:</i> SAT preparation at Collège Notre-Dame de Jamhour, starting December 22</p>
+            <p>Dear parents,</p>
+            <p>We are happy to share that the TestPrep SAT group course will take place at Collège Notre-Dame de Jamhour this December. Classes are held at the school and start on Tuesday, December 22.</p>
+            <p>A few things you may want to know:</p>
+            <p>• The fee is $280 per student for the group course at the school. The fee for the group course at our office is $600.<br>• 162+ CNDJ students have already prepared for the SAT with us.<br>• Our students gain 280 points on average from their diagnostic test to their official score.<br>• Every student starts with a diagnostic test, so the plan is built around them.</p>
+            <p>The attached letter explains how the course works and what you will receive from us along the way. You can also open the brochure here:<br>https://karimfattahhh.github.io/testprep-jamhour/</p>
+            <p>To register your child or to ask a question, write to us on WhatsApp at +961 71 258 999, or sign up at https://inquiries.houseofprep.com.</p>
+            <p>Warm regards,<br>The TestPrep team<br>By House of Prep</p>
+          </div>
+          <div class="meta"><span>Draft. Nothing has been sent.</span><button class="copy" id="zcopy">Copy email</button></div>
+        </div>
+      </div>
+      <div>
+        <a href="assets/TestPrep-Parent-Pack-Jamhour-DRAFT.pdf" target="_blank" rel="noopener"><img class="poster" src="assets/parent-letter-draft.jpg" alt="Draft of the letter to Jamhour parents"></a>
+        <p class="hint">The attachment: a two-page letter, in draft. Tap to open the PDF.</p>
+        <ul class="list" style="margin-top:22px">
+          <li><b>To confirm</b><span>Grade, hours, lesson days and times, the final test and the school’s contact all print as “To confirm” until we have them.</span></li>
+          <li><b>Before it goes</b><span>The school reads the email and the letter first.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="page" data-title="Past families">
+    <div class="kicker">05 · Past Jamhour families</div>
+    <h1>Families who prepared with us <em>pass the news on.</em></h1>
+    <p class="lead">The CNDJ community looks after its own. We write to the parents from previous years, using House of Prep’s own records, one by one, and ask who they would love to share the course with.</p>
+    <div class="cols wide-left">
+      <div>
+        <div class="toggle tight" data-for="fam" role="tablist" aria-label="Message language">
+          <button data-lang="en" class="on">English</button>
+          <button data-lang="fr">Français</button>
+        </div>
+        <div class="fam" id="fam" data-lang="en">
+          <div class="b" id="wamsg">
+            <div lang="en">
+              <p>Hello <i>[first name]</i>, this is TestPrep 👋</p>
+              <p>We know how much the CNDJ community cares about each other, and so do we. That is why you are among the first to hear: our SAT group course is back at the Jamhour campus, starting December 22.</p>
+              <p>Is there anyone you would love to share this with? A friend, a cousin, a classmate of <i>[student]</i>. You can forward this message, and the brochure is here:</p>
+              <p class="lk">https://karimfattahhh.github.io/testprep-jamhour/</p>
+              <p>Thank you for being part of the TestPrep family 💙</p>
+            </div>
+            <div lang="fr">
+              <p>Bonjour <i>[prénom]</i>, ici TestPrep 👋</p>
+              <p>Nous savons à quel point la communauté de Jamhour est soudée, et nous y tenons aussi. C’est pourquoi vous êtes parmi les premiers informés : notre cours de SAT en groupe revient dans les locaux de Jamhour, à partir du 22 décembre.</p>
+              <p>Y a-t-il quelqu’un avec qui vous aimeriez partager cette annonce ? Un ami, un cousin, un camarade de <i>[élève]</i>. Vous pouvez transférer ce message, et la brochure est ici :</p>
+              <p class="lk">https://karimfattahhh.github.io/testprep-jamhour/</p>
+              <p>Merci de faire partie de la famille TestPrep 💙</p>
+            </div>
+          </div>
+          <div class="meta"><span>Draft. Sent by hand from WhatsApp, with each parent’s name.</span><button class="copy" id="wacopy">Copy message</button></div>
+        </div>
+      </div>
+      <ul class="list">
+        <li><b>Who</b><span>Guardians of Jamhour students in our records: 42 have a usable phone number.</span></li>
+        <li><b>To fix first</b><span>65 guardian records have no number or a placeholder, and 41 students have no guardian linked.</span></li>
+        <li><b>The ask</b><span>No selling to them. One question: who would you love to share this with?</span></li>
+        <li><b>What they forward</b><span>The message itself and the brochure link, which opens a chat with 71 258 999.</span></li>
+        <li><b>Source</b><span>House of Prep institution record for CNDJ, exported December 9, 2026. Names and numbers stay in that file.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Mme Chebat -->
+  <section class="page" data-title="Mme Chebat">
+    <div class="kicker">06 · A personal message</div>
+    <h1>Madame Hala Chebat hears it from us: <em>her waiver for the Christmas group course.</em></h1>
+    <div class="cols wide-left">
+      <div>
+        <div class="toggle tight" data-for="chb" role="tablist" aria-label="Message language">
+          <button data-lang="en" class="on">English</button>
+          <button data-lang="fr">Français</button>
+        </div>
+        <div class="fam" id="chb" data-lang="en">
+          <div class="b" id="chbmsg">
+            <div lang="en">
+              <p>Dear Madame Chebat, this is <i>[sender]</i> from TestPrep 👋</p>
+              <p>We are happy to share some good news: you will benefit from a waiver for our Christmas SAT group course, which starts on December 22 at Jamhour.</p>
+              <p><i>[What the waiver covers]</i></p>
+              <p>To confirm the place, simply reply to this message and we will take care of the rest.</p>
+              <p>Warm regards,<br>The TestPrep team 💙</p>
+            </div>
+            <div lang="fr">
+              <p>Chère Madame Chebat, ici <i>[expéditeur]</i> de TestPrep 👋</p>
+              <p>Nous avons le plaisir de vous annoncer une bonne nouvelle : vous bénéficierez d’une exonération pour notre cours de SAT en groupe de Noël, qui commence le 22 décembre à Jamhour.</p>
+              <p><i>[Ce que couvre l’exonération]</i></p>
+              <p>Pour confirmer la place, il vous suffit de répondre à ce message et nous nous occupons du reste.</p>
+              <p>Bien cordialement,<br>L’équipe TestPrep 💙</p>
+            </div>
+          </div>
+          <div class="meta"><span>Draft. Nothing has been sent.</span><button class="copy" id="chbcopy">Copy message</button></div>
+        </div>
+      </div>
+      <ul class="list">
+        <li><b>Why</b><span>She learns about the waiver directly from us, in a personal message.</span></li>
+        <li><b>How</b><span>Sent by hand on WhatsApp, from a person on the team.</span></li>
+        <li><b>To fill in</b><span>Who signs the message, and what the waiver covers.</span></li>
+        <li><b>Her next step</b><span>One reply to confirm the place.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="page" data-title="Reel">
+    <div class="kicker">07 · Instagram reel</div>
+    <h1>Lynn Cortas announces the SAT cohort at Jamhour, <em>in English and in French.</em></h1>
+    <p class="lead">One shoot, about 40 seconds. Lynn records every line in both languages, so the reel can alternate and carry subtitles in the other language.</p>
+
+    <div class="toggle" role="tablist" aria-label="Script language">
+      <button data-lang="both" class="on">Both</button>
+      <button data-lang="en">English</button>
+      <button data-lang="fr">Français</button>
+    </div>
+
+    <div class="script" id="script" data-lang="both">
+      <div class="beat">
+        <div class="t"><b>Hook</b>0–4 s</div>
+        <div class="v">Lynn walks into frame, straight to camera.</div>
+        <div class="say"><p lang="en">CNDJ students, see you very soon.</p><p lang="fr">Élèves de Jamhour, on se retrouve très bientôt.</p></div>
+      </div>
+      <div class="beat">
+        <div class="t"><b>The news</b>4–11 s</div>
+        <div class="v">Lynn, medium shot. On screen: “SAT course · from December 22”.</div>
+        <div class="say"><p lang="en">I’m Lynn, from TestPrep. Our SAT course is back at Jamhour, starting December 22.</p><p lang="fr">Je suis Lynn, de TestPrep. Notre cours de SAT revient à Jamhour, à partir du 22 décembre.</p></div>
+      </div>
+      <div class="beat">
+        <div class="t"><b>The students</b>11–18 s</div>
+        <div class="v">Cut to the photos of our Jamhour sessions. On screen: “162+”.</div>
+        <div class="say"><p lang="en">More than 162 Jamhour students have already prepared with us.</p><p lang="fr">Plus de 162 élèves de Jamhour se sont déjà préparés avec nous.</p></div>
+      </div>
+      <div class="beat">
+        <div class="t"><b>The result</b>18–26 s</div>
+        <div class="v">The “+280” numeral from the poster fills the screen.</div>
+        <div class="say"><p lang="en">On average, they gained 280 points between their diagnostic and their official score.</p><p lang="fr">En moyenne, ils ont gagné 280 points entre leur test diagnostique et leur score officiel.</p></div>
+      </div>
+      <div class="beat">
+        <div class="t"><b>The how</b>26–33 s</div>
+        <div class="v">A student’s screen on Elmy. On screen: “Diagnosed · Targeted · Practiced · Tracked”.</div>
+        <div class="say"><p lang="en">Our platform, Elmy, finds your weak spots and targets them, so you reach the score you need.</p><p lang="fr">Notre plateforme, Elmy, repère tes points faibles et les cible, pour que tu atteignes le score qu’il te faut.</p></div>
+      </div>
+      <div class="beat">
+        <div class="t"><b>The action</b>33–40 s</div>
+        <div class="v">Back to Lynn. On screen: “Message us on WhatsApp · 71 258 999”.</div>
+        <div class="say"><p lang="en">Message us on WhatsApp, 71 258 999. See you in class.</p><p lang="fr">Écris-nous sur WhatsApp, au 71 258 999. À très vite en classe.</p></div>
+      </div>
+    </div>
+
+    <div class="where">
+      <div class="card"><b>Posted on</b><span>@testprep.lb, as a reel.</span></div>
+      <div class="card"><b>Also shown in the Jamhour area</b><span>The same reel runs as a location-targeted post, so people in and around Jamhour see it.</span></div>
+      <div class="card"><b>Caption ends with</b><span>“Message us on WhatsApp: 71 258 999.”</span></div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="page" data-title="Follow-up">
+    <div class="kicker">08 · Registration follow-up</div>
+    <h1>Every message lands in one place, <em>and every lead gets a reply.</em></h1>
+    <div class="cols">
+      <ul class="list">
+        <li><b>First</b><span>Confirm current registrations and available seats.</span></li>
+        <li><b>Target</b><span>Set the registration target with Karim.</span></li>
+        <li><b>Follow up</b><span>Reply to interested students and parents, and note each next action.</span></li>
+        <li><b>Monitor</b><span>Review registrations until December 22.</span></li>
+      </ul>
+      <div class="navy">
+        <div class="kicker">Where leads arrive</div>
+        <p>The poster, the brochure, both parent messages and the reel all point to <em>71 258 999 on WhatsApp.</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- audiences -->
+  <section class="page" data-title="Audiences" data-label="WHO">
+    <div class="kicker">Who we speak to</div>
+    <h1>Three audiences, <em>each with its own message.</em></h1>
+    <div class="aud">
+      <div class="card">
+        <b>Students</b>
+        <h2>Results</h2>
+        <ul>
+          <li><i>Nader Makarem leads the story:</i> 1280 on the diagnostic, 1500 on the official SAT. We reach out to him and feature him with his yes.</li>
+          <li><i>Dana and Karine</i> are asked today for as much results data as they can share.</li>
+          <li><i>Perla Khoury,</i> Elie's sister, is fond of TestPrep. We invite her to speak for the course.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <b>Parents</b>
+        <h2>Price</h2>
+        <ul>
+          <li><i>$280</i> for the group course on the school's premises.</li>
+          <li><i>$600</i> is the price of the group course at our office.</li>
+          <li>The email to new parents states the fee.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <b>Management</b>
+        <h2>Trust</h2>
+        <ul>
+          <li><i>Lynn shares The TestPrep Effect with Madame Chebat today,</i> so she sees what the course has done for students.</li>
+          <li>With the results in hand, recommending the course becomes her own choice.</li>
+          <li>Lynn and Karim meet the school in person on December 11.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="navy tone">
+      <div class="kicker">How we sound</div>
+      <ul>
+        <li><b>We are guests of the school.</b> Every piece goes out with its approval, through its channels.</li>
+        <li><b>We inform, and families decide.</b> One clear message each, then we answer questions.</li>
+        <li><b>Results and facts carry the message.</b> The tone stays that of a school partner.</li>
+        <li><b>Students come first.</b> A name or a score appears only with the student's yes, and their parents'.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- timeline -->
+  <section class="page" data-title="Timeline" data-label="WHEN">
+    <div class="kicker">Timeline</div>
+    <h1>Thirteen days, <em>from today to the first class.</em></h1>
+    <div class="tl">
+      <div class="row fixed">
+        <div class="d"><b>Wednesday</b>December 9</div>
+        <div class="w">Open the conversations<small>Today</small></div>
+        <ul>
+          <li>Lynn shares The TestPrep Effect with Madame Chebat.</li>
+          <li>Dana and Karine are asked for results data.</li>
+          <li>We reach out to Nader Makarem and Perla Khoury.</li>
+        </ul>
+      </div>
+      <div class="row">
+        <div class="d"><b>Thursday</b>December 10</div>
+        <div class="w">Get everything ready<small>Proposed</small></div>
+        <ul>
+          <li>Verify the results that came in and collect each student's yes.</li>
+          <li>Finish the poster, the brochure and the parent messages for the school to read.</li>
+          <li>Ask the school for its OK to film on Friday, and agree where and with whom.</li>
+          <li>Open the Wati account and the new number.</li>
+        </ul>
+      </div>
+      <div class="row fixed">
+        <div class="d"><b>Friday</b>December 11</div>
+        <div class="w">School visit and filming<small>Confirmed by Karim</small></div>
+        <ul>
+          <li>Lynn and Karim visit Jamhour and meet the management.</li>
+          <li>We film the reel with Lynn, and the students who said yes.</li>
+          <li>The school receives the poster and the messages for approval.</li>
+        </ul>
+      </div>
+      <div class="row">
+        <div class="d"><b>Saturday to Tuesday</b>December 12 to 15</div>
+        <div class="w">Release<small>Proposed</small></div>
+        <ul>
+          <li>Edit the reel and publish it.</li>
+          <li>The poster goes up and the school sends the parent message.</li>
+          <li>Past families receive their message.</li>
+        </ul>
+      </div>
+      <div class="row">
+        <div class="d"><b>Wednesday to Monday</b>December 16 to 21</div>
+        <div class="w">Follow up<small>Proposed</small></div>
+        <ul>
+          <li>Reply to every student and parent who writes.</li>
+          <li>Review registrations each day against the target.</li>
+        </ul>
+      </div>
+      <div class="row fixed">
+        <div class="d"><b>Tuesday</b>December 22</div>
+        <div class="w">The cohort starts<small>First class</small></div>
+        <ul><li>First session of the group course at Jamhour.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="page" data-title="Next steps">
+    <div class="kicker">Next steps</div>
+    <h1>Who does what <em>from here.</em></h1>
+    <table>
+      <thead><tr><th>Task</th><th>Responsible</th></tr></thead>
+      <tbody id="tasks">
+        <tr><td>Shortlist former Jamhour students</td><td>Lynn</td></tr>
+        <tr><td>Verify scores and collect testimonials</td><td>Lynn</td></tr>
+        <tr><td>Design the alumni posters and the tappable brochure</td><td>Marketing team</td></tr>
+        <tr><td>Coordinate school approval and distribution</td><td>Lynn</td></tr>
+        <tr><td>Film the reel and the student interviews</td><td>Lynn + Marketing team</td></tr>
+        <tr><td>Confirm the registration target</td><td>Lynn + Karim</td></tr>
+        <tr><td>Complete the guardian phone list and message past families</td><td>To confirm</td></tr>
+        <tr><td>Open the Wati account, get the new number and confirm the prices</td><td>Karim</td></tr>
+        <tr><td>Send Madame Chebat her waiver message</td><td>To confirm</td></tr>
+        <tr><td>Share The TestPrep Effect with Madame Chebat</td><td>Lynn</td></tr>
+        <tr><td>Ask Dana and Karine for results data</td><td>To confirm</td></tr>
+        <tr><td>Reach out to Nader Makarem and Perla Khoury</td><td>To confirm</td></tr>
+        <tr><td>Confirm the course details for the parent letter, then send the email to Ziad Chalhoub</td><td>To confirm</td></tr>
+      </tbody>
+    </table>
+    <p class="pending">Pending: verified results, student consent, school approval and confirmation of responsibilities.</p>
+  </section>
+
+</main>
+
+<aside class="guide" id="guide" aria-live="polite">
+  <button id="bot" aria-label="Show or hide the guide"><img src="assets/testprep-bot.png" alt="The TestPrep bot"></button>
+  <div class="bubble" id="bubble"><b>TestPrep bot</b><span id="say"></span></div>
+</aside>
+
+<footer class="nav">
+  <button id="prev">Back</button>
+  <div class="count" id="count"></div>
+  <button id="next" class="next">Next</button>
+</footer>
+
+<script>
+(function(){
+  var pages=[].slice.call(document.querySelectorAll('.page')), rail=document.getElementById('rail'),
+      prev=document.getElementById('prev'), next=document.getElementById('next'), count=document.getElementById('count'), i=0;
+  pages.forEach(function(p,n){
+    var b=document.createElement('button');
+    b.innerHTML='<b>'+(p.dataset.label||(n===0?'START':n===pages.length-1?'THEN':('0'+n).slice(-2)))+'</b>'+p.dataset.title;
+    b.onclick=function(){ go(n); }; rail.appendChild(b);
+  });
+  var lines=[
+    "Hi Nizar, I\u2019m the TestPrep bot. I\u2019ll walk you through how we fill the December course at Jamhour. Tap Next when you\u2019re ready.",
+    "This is the poster students see at school. It asks their questions, then ends in one action: scan and say hi on WhatsApp.",
+    "Meet Wati, the tool that sends our WhatsApp messages with buttons. Meta said no to buttons on Karim\u2019s own number. Here is what it costs, and why it serves every campaign after this one.",
+    "The brochure is done. Swipe the phone, then tap a button. This is what families get on WhatsApp.",
+    "New parents get one email, forwarded by Ziad Chalhoub at the school, with our letter attached. Copy the email here. The letter is a draft until the last details are confirmed.",
+    "These parents already trust us. We tell them first and ask one thing: who would you love to share this with? Switch the language and copy the message.",
+    "A personal note for Madame Hala Chebat: she will benefit from a waiver. Fill in the two blanks, then copy the message.",
+    "Here is the reel. Lynn says every line in English and in French. Use the switch to read each version.",
+    "Every piece points to one WhatsApp number. We reply to each lead, note the next step and review until December 22.",
+    "Three audiences. Students hear results, parents hear the price, and the school\u2019s management sees the proof. We stay a guest of the school throughout.",
+    "The timeline, from today to December 22. Cobalt dates are set. The rest are proposed, so move them as you need.",
+    "That\u2019s the plan. Tick each task as it gets done, and I\u2019ll remember it on this device."
+  ];
+  var guide=document.getElementById('guide'), bubble=document.getElementById('bubble'), say=document.getElementById('say'), sayT;
+  window.addEventListener('scroll',function(){ if(window.scrollY>60) guide.classList.add('quiet'); },{passive:true});
+  document.getElementById('bot').onclick=function(){ guide.classList.toggle('quiet'); };
+  function speak(n){ clearTimeout(sayT); guide.classList.remove('quiet'); bubble.classList.add('swap');
+    sayT=setTimeout(function(){ say.textContent=lines[n]; bubble.classList.remove('swap'); },180); }
+  function go(n){
+    i=Math.max(0,Math.min(pages.length-1,n));
+    pages.forEach(function(p,k){ p.classList.toggle('on',k===i); });
+    [].forEach.call(rail.children,function(b,k){ b.classList.toggle('on',k===i); b.classList.toggle('done',k<i); });
+    prev.disabled=i===0; next.disabled=i===pages.length-1;
+    next.textContent=i===pages.length-1?'End':'Next: '+pages[i+1].dataset.title;
+    count.textContent=(i+1)+' of '+pages.length;
+    rail.children[i].scrollIntoView({inline:'center',block:'nearest'});
+    window.scrollTo(0,0); speak(i);
+    if(location.hash!=='#'+(i+1)) history.replaceState(null,'','#'+(i+1));
+  }
+  prev.onclick=function(){ go(i-1); }; next.onclick=function(){ go(i+1); };
+  document.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') go(i+1); if(e.key==='ArrowLeft') go(i-1); });
+  [].forEach.call(document.querySelectorAll('[data-go]'),function(b){ b.onclick=function(){ go(+b.dataset.go); }; });
+
+  // brochure swipe
+  var sw=document.getElementById('swipe'), dots=document.getElementById('dots'), pg=document.getElementById('pg'), n=sw.children.length;
+  for(var k=0;k<n;k++){ (function(k){ var d=document.createElement('button'); d.setAttribute('aria-label','Page '+(k+1));
+    d.onclick=function(){ sw.scrollTo({left:k*sw.clientWidth,behavior:'smooth'}); }; dots.appendChild(d); })(k); }
+  function mark(){ var c=Math.round(sw.scrollLeft/Math.max(1,sw.clientWidth)); pg.textContent=(c+1)+' of '+n;
+    [].forEach.call(dots.children,function(d,k){ d.classList.toggle('on',k===c); }); }
+  sw.addEventListener('scroll',mark); mark();
+
+  // script language
+  var script=document.getElementById('script');
+  [].forEach.call(document.querySelectorAll('.toggle button'),function(b){ b.onclick=function(){
+    document.getElementById(b.parentNode.dataset.for||'script').dataset.lang=b.dataset.lang;
+    [].forEach.call(b.parentNode.children,function(x){ x.classList.toggle('on',x===b); }); }; });
+
+  // copy the family message in the language shown
+  var cc=document.getElementById('chbcopy');
+  cc.onclick=function(){ var box=document.querySelector('#chbmsg [lang='+document.getElementById('chb').dataset.lang+']');
+    var t=[].map.call(box.children,function(p){ return p.innerText; }).join('\n\n');
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ cc.textContent='Copied'; },function(){ cc.textContent='Select the text to copy'; });
+    setTimeout(function(){ cc.textContent='Copy message'; },1800); };
+  var zc=document.getElementById('zcopy');
+  zc.onclick=function(){ var t=[].map.call(document.getElementById('zmsg').children,function(p){ return p.innerText; }).join('\n\n');
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ zc.textContent='Copied'; },function(){ zc.textContent='Select the text to copy'; });
+    setTimeout(function(){ zc.textContent='Copy email'; },1800); };
+  var wc=document.getElementById('wacopy');
+  wc.onclick=function(){ var box=document.querySelector('#wamsg [lang='+document.getElementById('fam').dataset.lang+']');
+    var t=[].map.call(box.children,function(p){ return p.textContent; }).join('\n\n');
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ wc.textContent='Copied'; },function(){ wc.textContent='Select the text to copy'; });
+    setTimeout(function(){ wc.textContent='Copy message'; },1800); };
+
+  // checklist
+  [].forEach.call(document.querySelectorAll('#tasks tr'),function(tr,k){
+    var td=tr.children[0], t=td.textContent, key='jamhour-task-'+k;
+    td.innerHTML='<label><input type="checkbox"><span></span></label>'; td.querySelector('span').textContent=t;
+    var cb=td.querySelector('input'); try{ cb.checked=localStorage.getItem(key)==='1'; }catch(e){}
+    cb.onchange=function(){ try{ localStorage.setItem(key,cb.checked?'1':'0'); }catch(e){} };
+  });
+
+  go((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>

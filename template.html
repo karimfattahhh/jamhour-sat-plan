@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>WhatsApp template preview · TestPrep</title>
+<style>
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  :root{ --bg:#FBFBFC; --ink:#0B0E1A; --ink-2:#2A2F42; --muted:#4B5166; --faint:#6E7386; --line:#E4E6EE; --cobalt:#1740A9; --navy:#0B1E5C; --orange:#FF963E; --orange-ink:#B4571A; }
+  body{ font-family:Arial, Helvetica, sans-serif; color:var(--ink); min-height:100vh;
+    background:radial-gradient(520px circle at 88% 4%, rgba(47,91,211,.13), transparent 70%), radial-gradient(380px circle at 4% 78%, rgba(255,150,62,.10), transparent 70%), var(--bg); }
+  .top{ display:flex; align-items:center; justify-content:space-between; padding:22px 40px 0; }
+  .top img{ height:30px; display:block; }
+  .top a{ font-size:14px; color:var(--cobalt); text-decoration:none; }
+  main{ max-width:1160px; margin:0 auto; padding:40px 40px 60px; display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:64px; align-items:start; }
+  .kicker{ font-weight:700; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint); }
+  h1{ font-weight:400; font-size:clamp(32px,4.4vw,52px); line-height:1.04; letter-spacing:-.03em; margin-top:14px; }
+  h1 em{ font-style:normal; color:var(--cobalt); }
+  .lead{ margin-top:18px; font-size:18px; line-height:1.5; color:var(--muted); max-width:32em; }
+  .list{ list-style:none; margin-top:32px; }
+  .list li{ padding:16px 0; border-top:1px solid var(--line); display:grid; grid-template-columns:44px 130px 1fr; gap:14px; font-size:16px; line-height:1.45; color:var(--ink-2); align-items:start; }
+  .list li:last-child{ border-bottom:1px solid var(--line); }
+  .list i{ font-style:normal; width:26px; height:26px; border-radius:50%; background:var(--navy); color:#fff; font-size:13px; display:grid; place-items:center; }
+  .list b{ font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint); padding-top:5px; }
+  .note{ margin-top:22px; font-size:15px; color:var(--orange-ink); }
+
+  /* phone */
+  .phone{ background:#fff; border:1px solid #CFD3E0; border-radius:42px; padding:12px; position:sticky; top:24px; }
+  .screen{ border-radius:30px; overflow:hidden; border:1px solid var(--line); background:#EFEAE2; }
+  .bar{ background:#F6F6F6; border-bottom:1px solid #E2E2E2; padding:12px 14px; display:flex; align-items:center; gap:10px; }
+  .bar .av{ width:36px; height:36px; border-radius:50%; background:#fff; border:1px solid var(--line); display:grid; place-items:center; overflow:hidden; }
+  .bar .av img{ width:26px; }
+  .bar b{ font-size:15px; font-weight:700; display:flex; align-items:center; gap:5px; }
+  .bar span{ display:block; font-size:12px; color:var(--faint); margin-top:1px; }
+  .chat{ padding:14px 12px 18px; }
+  .day{ text-align:center; font-size:11.5px; color:var(--muted); margin-bottom:12px; }
+  .day span{ background:#fff; border-radius:8px; padding:4px 10px; }
+  .msg{ position:relative; background:#fff; border-radius:4px 12px 12px 12px; max-width:300px; overflow:hidden; }
+  .msg > img{ display:block; width:calc(100% - 8px); margin:4px 4px 0; border-radius:9px; }
+  .body{ padding:9px 11px 4px; font-size:14.5px; line-height:1.42; color:#111B21; }
+  .body p + p{ margin-top:9px; }
+  .body b{ font-weight:700; }
+  .foot{ padding:2px 11px 8px; font-size:12.5px; color:#667781; display:flex; justify-content:space-between; }
+  .acts a, .acts button{ display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:11px; border:0; border-top:1px solid #E9EDEF; background:#fff;
+    font:inherit; font-size:14.5px; color:#027EB5; text-decoration:none; cursor:pointer; }
+  .acts svg{ width:16px; height:16px; fill:none; stroke:#027EB5; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .pin{ position:absolute; left:-34px; width:24px; height:24px; border-radius:50%; background:var(--navy); color:#fff; font-size:12px; display:grid; place-items:center; }
+  .reply{ margin:10px 0 0 auto; background:#D9FDD3; border-radius:12px 4px 12px 12px; padding:8px 11px; font-size:14.5px; width:max-content; max-width:240px; color:#111B21; opacity:0; transform:translateY(6px); transition:.3s; }
+  .reply.on{ opacity:1; transform:none; }
+  .chat{ padding-left:44px; }
+  .cap{ text-align:center; font-size:13px; color:var(--faint); margin-top:12px; }
+  @media (max-width:900px){ .top{ padding:16px 20px 0; } main{ grid-template-columns:1fr; padding:28px 20px 40px; gap:36px; } .phone{ position:static; max-width:380px; margin:0 auto; width:100%; } .list li{ grid-template-columns:36px 1fr; } .list b{ grid-column:2; } .list span{ grid-column:2; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="assets/testprep.svg" alt="TestPrep">
+  <a href="index.html#3">← Back to the walkthrough</a>
+</header>
+<main>
+  <div>
+    <div class="kicker">WhatsApp message template · preview for the team</div>
+    <h1>What a Jamhour family receives, <em>with the buttons inside the chat.</em></h1>
+    <p class="lead">One message, sent through Wati to a whole list. The numbered parts match the phone.</p>
+    <ul class="list">
+      <li><i>1</i><b>Picture</b><span>The course header: the same look as the poster and the brochure.</span></li>
+      <li><i>2</i><b>Message</b><span>The news, the proof and the date, in five short lines.</span></li>
+      <li><i>3</i><b>Signature</b><span>“TestPrep · Powered by Elmy”.</span></li>
+      <li><i>4</i><b>First button</b><span>“Open the brochure” opens the page-turning brochure.</span></li>
+      <li><i>5</i><b>Second button</b><span>“Send us a message” replies in this same chat, so the lead lands in our shared inbox. Tap it on the phone to see.</span></li>
+    </ul>
+    <p class="note">A preview only. Meta has not approved this template yet, and nothing has been sent.</p>
+  </div>
+  <div>
+    <div class="phone">
+      <div class="screen">
+        <div class="bar">
+          <div class="av"><img src="assets/testprep.svg" alt=""></div>
+          <div><b>TestPrep</b><span>Business account</span></div>
+        </div>
+        <div class="chat">
+          <div class="day"><span>Today</span></div>
+          <div class="msg">
+            <span class="pin" style="top:60px">1</span>
+            <img src="assets/template-header.jpg" alt="SAT course at Jamhour, from December 22">
+            <div class="body">
+              <span class="pin" style="top:200px">2</span>
+              <p>🎓 <b>CNDJ students, your SAT class is back!</b></p>
+              <p>📅 Starts December 22 at Jamhour<br>🙌 162+ CNDJ students have already prepared with us<br>📈 +280 points on average, from diagnostic to official score</p>
+              <p>⏳ Seats are limited. See you very soon 👋</p>
+            </div>
+            <div class="foot"><span>TestPrep · Powered by Elmy</span><span>10:30</span></div>
+            <div class="acts">
+              <a href="https://karimfattahhh.github.io/testprep-jamhour/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16"><path d="M9 3h4v4M13 3 7.5 8.5M11 9.5V13H3V5h3.5"/></svg>Open the brochure</a>
+              <button id="qr"><svg viewBox="0 0 16 16"><path d="M6.5 4 3 7.5 6.5 11M3 7.5h6a4 4 0 0 1 4 4V13"/></svg>Send us a message</button>
+            </div>
+          </div>
+          <div class="reply" id="reply">Send us a message</div>
+        </div>
+      </div>
+    </div>
+    <p class="cap">Both buttons work in this preview</p>
+  </div>
+</main>
+<script>
+(function(){
+  // place the numbered pins beside the part they describe
+  var msg=document.querySelector('.msg'), pins=document.querySelectorAll('.pin');
+  [].forEach.call(pins,function(p){ msg.parentNode.appendChild(p); });
+  var parts=[msg.querySelector('img'), msg.querySelector('.body'), msg.querySelector('.foot'), msg.querySelector('.acts a'), msg.querySelector('.acts button')];
+  msg.style.overflow='hidden'; msg.parentNode.style.position='relative';
+  function place(){ var base=msg.parentNode.getBoundingClientRect();
+    parts.forEach(function(el,k){ var p=pins[k]||(function(){ var s=document.createElement('span'); s.className='pin'; s.textContent=k+1; msg.parentNode.appendChild(s); pins=document.querySelectorAll('.pin'); return s; })();
+      var r=el.getBoundingClientRect(); p.style.left='10px'; p.style.top=(r.top-base.top+r.height/2-12)+'px'; }); }
+  window.addEventListener('load',place); window.addEventListener('resize',place); place();
+  document.getElementById('qr').onclick=function(){ document.getElementById('reply').classList.add('on'); };
+})();
+</script>
+</body>
+</html>
